@@ -238,22 +238,11 @@ HRXX-XXXX-XXXX-XXXX   (contoh: HR01-A3F2-9KL4-MN78)
 ## 📅 Fase & Urutan Development
 
 > ⚠️ **Baca ini dulu sebelum mulai coding apapun**
+> 💡 Sistem lisensi dipasang **TERAKHIR** — saat testing & development semua fitur bebas tanpa kunci
 
 ```
 ╔══════════════════════════════════════════════════════════╗
-║  FASE 1 — Server Lisensi & Proteksi (PRIORITAS UTAMA)   ║
-╠══════════════════════════════════════════════════════════╣
-║  □ Setup VPS + domain untuk server master               ║
-║  □ Buat API validasi lisensi (HTTPS)                    ║
-║  □ Database lisensi (PostgreSQL)                        ║
-║  □ Admin dashboard (web sederhana)                      ║
-║  □ Hardware ID generator di sisi app                    ║
-║  □ License check module (startup + heartbeat 30 menit)  ║
-╚══════════════════════════════════════════════════════════╝
-                           │
-                           ▼
-╔══════════════════════════════════════════════════════════╗
-║  FASE 2 — Browser Engine Dasar                          ║
+║  FASE 1 — Browser Engine Dasar       [DEV / TESTING]    ║
 ╠══════════════════════════════════════════════════════════╣
 ║  □ Setup Playwright multi-instance                      ║
 ║  □ Fingerprint spoofing (Canvas, WebGL, UA, Timezone)   ║
@@ -265,7 +254,7 @@ HRXX-XXXX-XXXX-XXXX   (contoh: HR01-A3F2-9KL4-MN78)
                            │
                            ▼
 ╔══════════════════════════════════════════════════════════╗
-║  FASE 3 — CAPTCHA & Human Behavior                      ║
+║  FASE 2 — CAPTCHA & Human Behavior   [DEV / TESTING]    ║
 ╠══════════════════════════════════════════════════════════╣
 ║  □ AI CAPTCHA solver (vision model)                     ║
 ║  □ Manual CAPTCHA popup fallback                        ║
@@ -276,7 +265,7 @@ HRXX-XXXX-XXXX-XXXX   (contoh: HR01-A3F2-9KL4-MN78)
                            │
                            ▼
 ╔══════════════════════════════════════════════════════════╗
-║  FASE 4 — Publishing Engine                             ║
+║  FASE 3 — Publishing Engine          [DEV / TESTING]    ║
 ╠══════════════════════════════════════════════════════════╣
 ║  □ yt-dlp integration (download dari link)              ║
 ║  □ Preview & konfirmasi video sebelum upload            ║
@@ -288,7 +277,7 @@ HRXX-XXXX-XXXX-XXXX   (contoh: HR01-A3F2-9KL4-MN78)
                            │
                            ▼
 ╔══════════════════════════════════════════════════════════╗
-║  FASE 5 — AI Hub                                        ║
+║  FASE 4 — AI Hub                     [DEV / TESTING]    ║
 ╠══════════════════════════════════════════════════════════╣
 ║  □ Gemini API                                           ║
 ║  □ OpenAI API                                           ║
@@ -300,22 +289,36 @@ HRXX-XXXX-XXXX-XXXX   (contoh: HR01-A3F2-9KL4-MN78)
                            │
                            ▼
 ╔══════════════════════════════════════════════════════════╗
-║  FASE 6 — Electron Packaging (EXE)                      ║
+║  FASE 5 — Electron Packaging (EXE)   [DEV / TESTING]    ║
 ╠══════════════════════════════════════════════════════════╣
 ║  □ Bundle semua komponen ke Electron                    ║
 ║  □ UI/UX polish (React + Tailwind)                      ║
-║  □ Code obfuscation (bytenode + PyInstaller)            ║
 ║  □ NSIS installer (.exe)                                ║
 ║  □ Auto-updater                                         ║
 ╚══════════════════════════════════════════════════════════╝
                            │
                            ▼
 ╔══════════════════════════════════════════════════════════╗
-║  FASE 7 — Web Dashboard (Opsional)                      ║
+║  FASE 6 — Web Dashboard              [OPSIONAL]         ║
 ╠══════════════════════════════════════════════════════════╣
 ║  □ Next.js web app                                      ║
 ║  □ Monitor akun & jadwal dari browser                   ║
 ║  □ Cocok untuk yang pakai VPS                           ║
+╚══════════════════════════════════════════════════════════╝
+                           │
+                           ▼
+╔══════════════════════════════════════════════════════════╗
+║  FASE 7 — Sistem Lisensi & Proteksi  [RILIS KE USER]   ║
+║                                                         ║
+║  ⚠️  DIPASANG TERAKHIR — sebelum dijual ke orang lain   ║
+╠══════════════════════════════════════════════════════════╣
+║  □ Setup VPS + domain untuk server master               ║
+║  □ Buat API validasi lisensi (HTTPS)                    ║
+║  □ Database lisensi (PostgreSQL)                        ║
+║  □ Admin dashboard (web sederhana)                      ║
+║  □ Hardware ID generator di sisi app                    ║
+║  □ License check module (startup + heartbeat 30 menit)  ║
+║  □ Code obfuscation (bytenode + PyInstaller)            ║
 ╚══════════════════════════════════════════════════════════╝
 ```
 
