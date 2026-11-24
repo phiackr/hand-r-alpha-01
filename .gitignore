@@ -1,0 +1,23 @@
+# Git ignore rules untuk Hand_R_Alpha_01
+
+# JANGAN upload file sensitif ini ke GitHub
+gitmemo.md
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.env
+*.env.local
+
+# Build output
+dist/
+build/
+out/
+
+# Log files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
