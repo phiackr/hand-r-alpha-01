@@ -190,23 +190,68 @@ FASE 7 — Web Dashboard (Opsional)
 - Stack: Electron + Playwright + Python + React + SQLite/PostgreSQL
 - Model bisnis: **langganan bulanan + server master wajib terhubung**
 
-### 2026-11-26
+### 2026-11-26 (Sesi 1)
 - User update README.md langsung di GitHub — banyak perubahan penting
 - **Nama app resmi:** `Hand-R A(Alpha)0.1`
 - **License key prefix berubah:** `HKXX-XXXX-XXXX-XXXX` (bukan HRXX)
 - **Dua target versi:** `fblanko` dan `H.K`
 - **Status:** Menunggu persetujuan Bang Hendra sebelum mulai development
 - **Tambahan input akun:** email terdaftar + link email temporary + ID admin (trigger saat view tercapai) + link komentar wajib (spin syntax random)
-- **Proxy baru:** 1 wilayah max 3–5 bot, perpindahan wilayah kecil — diatur otomatis bot. Web server tambahan untuk cegah IP duplikat lintas komputer
-- **Alur bot "mondar-mandir"** sebelum & sesudah posting (lihat README untuk detail lengkap):
-  - Lihat reels/postingan publik + like (2x tap atau pilih emot) + add teman (1–5, kadang tidak)
-  - Balas 1–5 chat (topik aman & universal)
-  - Atur settings FB + add admin (1x atau terjadwal)
-  - Lihat profil publik (teman, foto, info)
-  - Gabung grup random
-  - Scroll beranda
-- **Setelah posting:** bot tutup sesi → 5–30 menit kemudian buka lagi → komen di postingan terakhir dengan komentar aman + link wajib
+- **Proxy:** 1 wilayah max 3–5 bot, perpindahan wilayah kecil — diatur otomatis bot. Web server tambahan untuk cegah IP duplikat lintas komputer
+- **Alur bot "mondar-mandir"** sebelum & sesudah posting
 - Bot tidak pakai jumper link (hindari deteksi)
+
+### 2026-11-26 (Sesi 2 — Keputusan Teknis Penting)
+
+#### 🤖 Sistem Eksekusi Bot: Tiered Automation (Hemat Token)
+- **Level 1 — Pure Script (0 token):** scroll, navigasi, like, join grup, balas chat
+- **Level 2 — Script + Logic (0 token):** deteksi iklan via DOM check, random probability like
+- **Level 3 — AI aktif (pakai token):** generate caption, solve CAPTCHA, keputusan kompleks
+- **Prinsip:** AI hanya dipanggil jika benar-benar perlu
+
+#### 🌱 Sistem Seed Task
+- Bot terima "seed" → jalankan script sesuai seed tanpa AI
+- Contoh seed: `scroll_reels`, `scroll_feed`, `reply_chat`, `join_group`, `post_video`, `comment_post`
+- Hanya `post_video` dan `captcha` yang pakai AI token
+
+#### 🎯 Priority Task System
+- Task wajib (misal: add admin) = **TIDAK langsung dikerjakan** saat bot aktif
+- Bot harus warm-up **10–30 menit mondar-mandir dulu** baru selipkan priority task
+- Priority task dibungkus aktivitas normal (scroll → [PRIORITY] → scroll lagi)
+- Level prioritas: Wajib hari ini / Jika ada waktu / Opsional berulang
+
+#### 💰 Estimasi Token Per Sesi
+- Sesi murni mondar-mandir: **0 token**
+- Sesi posting (caption AI): **~400–800 token**
+- Sesi dengan CAPTCHA: **+850–1600 token tambahan**
+- 5 akun 1 hari: **~4.800 token (~$0.0004 pakai Gemini Flash)**
+
+#### 👆 Interaksi Browser: Hybrid DOM + Vision
+- **DOM-based** untuk semua aksi rutin (0 token) — scroll, klik, navigasi, login
+- **Screenshot + AI** hanya untuk: CAPTCHA, checkpoint FB, halaman tidak dikenal
+- **Self-learning:** selector baru ditemukan AI → disimpan ke DB → next time pakai DOM
+
+#### 🎯 Simulasi Sentuhan Natural (Anti-Deteksi)
+- Posisi tap = **tidak tepat di tengah elemen** — Gaussian random offset ±30% ukuran elemen
+- Touch duration: **50–180ms** (jari tidak langsung diangkat)
+- Slight drift: jari geser **1–3px** saat menekan
+- Double tap like: jeda **80–180ms** antar tap, posisi tap ke-2 beda ±8px dari tap ke-1
+- Semua distribusi **Gaussian** (bukan uniform random)
+
+#### 🖥️ Mode Browser: Headful (Tampil di Layar)
+- **Disepakati:** browser tampil di layar (headful), bukan hidden
+- Lebih susah dideteksi FB (headless punya "tanda" di CDP)
+- User bisa pantau langsung apa yang dilakukan bot
+- CAPTCHA bisa diselesaikan manual langsung di jendela yang sudah terbuka
+- Tiap instance = window terpisah ukuran HP portrait (390×844)
+
+#### 📐 Auto-Slot System (Adaptif)
+- App baca **resolusi layar** saat startup → hitung berapa window muat
+- App baca **RAM & CPU** tersedia → hitung kapasitas hardware
+- `MAX_CONCURRENT = min(slotByScreen, slotByHardware)`
+- Jika akun lebih banyak dari slot → **round-robin** bergiliran
+- Durasi sesi: **Gaussian random 15–45 menit** (tidak seragam = natural)
+- Notifikasi ke user saat app buka: "Kapasitas optimal X sesi, estimasi giliran Y menit"
 
 ---
 
