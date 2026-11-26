@@ -9,7 +9,7 @@
 
 | | |
 |---|---|
-| **Nama Proyek** | Hand_R_Alpha_01 |
+| **Nama Proyek** | Hand-R A(Alpha)0.1 |
 | **Tipe** | Desktop App (`.exe`) + Web Dashboard |
 | **Fungsi Utama** | Otomasi posting video ke Facebook, multi-akun, anti-detect |
 | **Target User** | Publisher Facebook yang mengelola banyak akun |

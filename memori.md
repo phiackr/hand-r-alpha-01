@@ -190,6 +190,31 @@ FASE 7 — Web Dashboard (Opsional)
 - Stack: Electron + Playwright + Python + React + SQLite/PostgreSQL
 - Model bisnis: **langganan bulanan + server master wajib terhubung**
 
+### 2026-11-26
+- User update README.md langsung di GitHub — banyak perubahan penting
+- **Nama app resmi:** `Hand-R A(Alpha)0.1`
+- **License key prefix berubah:** `HKXX-XXXX-XXXX-XXXX` (bukan HRXX)
+- **Dua target versi:** `fblanko` dan `H.K`
+- **Status:** Menunggu persetujuan Bang Hendra sebelum mulai development
+- **Tambahan input akun:** email terdaftar + link email temporary + ID admin (trigger saat view tercapai) + link komentar wajib (spin syntax random)
+- **Proxy baru:** 1 wilayah max 3–5 bot, perpindahan wilayah kecil — diatur otomatis bot. Web server tambahan untuk cegah IP duplikat lintas komputer
+- **Alur bot "mondar-mandir"** sebelum & sesudah posting (lihat README untuk detail lengkap):
+  - Lihat reels/postingan publik + like (2x tap atau pilih emot) + add teman (1–5, kadang tidak)
+  - Balas 1–5 chat (topik aman & universal)
+  - Atur settings FB + add admin (1x atau terjadwal)
+  - Lihat profil publik (teman, foto, info)
+  - Gabung grup random
+  - Scroll beranda
+- **Setelah posting:** bot tutup sesi → 5–30 menit kemudian buka lagi → komen di postingan terakhir dengan komentar aman + link wajib
+- Bot tidak pakai jumper link (hindari deteksi)
+
 ---
 
-*Terakhir diperbarui: 2026-11-24*
+## ⚠️ Hal yang Masih Perlu Ditambah/Diubah di README (Catatan User)
+- Beberapa bagian masih draft (nomor urut alur posting ada yang salah/dobel)
+- Caption & detail posting masih perlu dilengkapi
+- User akan update lagi setelah ada perubahan baru
+
+---
+
+*Terakhir diperbarui: 2026-11-26*
