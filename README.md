@@ -1,16 +1,16 @@
 #  Hand-R A(Alpha)0.1 — Facebook Publisher Bot
 
-> Aplikasi otomasi posting Facebook berbasis anti-detect browser, multi-akun, dengan integrasi AI — dijual dengan sistem lisensi bulanan.
+> Aplikasi otomasi posting Facebook berbasis anti-detect browser, multi-akun, dengan AI bot (yg berperilaku seperti manusia) — bisa dijual lagi dengan sistem lisensi bulanan.
 
 ---
 
 ##  Tentang Proyek
 
-**Hand-R Alpha** adalah aplikasi desktop (`.exe`) yang memungkinkan user mengelola banyak akun Facebook sekaligus untuk keperluan publishing konten video secara otomatis. Aplikasi ini dirancang layaknya GoLogin / IX Browser namun dikhususkan untuk workflow Facebook Publisher.
+**Hand-R A(Alpha)** adalah aplikasi desktop (`.exe`) yang memungkinkan user mengelola banyak akun Facebook sekaligus untuk keperluan publishing konten video secara otomatis. Aplikasi ini dirancang dengan browser sendiri yang meniru fingerprint chrome dan masih dikhususkan untuk workflow Facebook Publisher (untuk platform lainnya akan dibahas setelah proses development app ini untuk platform facebook).
 
 ### Masalah yang Diselesaikan
 - Mengelola banyak akun Facebook secara manual itu lambat dan berisiko
-- Facebook mendeteksi bot dari fingerprint browser yang sama, IP yang tiba-tiba berubah, dan perilaku klik yang kaku
+- Facebook mendeteksi bot dari fingerprint browser yang sama, IP yang tiba-tiba berubah, dan perilaku klik dan scrol yang kaku
 - Posting video ke banyak akun butuh waktu lama jika dilakukan manual
 
 ### Solusi
@@ -24,8 +24,8 @@ Tiap akun mendapat **identitas browser unik**, **proxy sendiri**, dan berperilak
 |-------|------------|
 |  Anti-Detect Browser | Fingerprint unik per akun (Canvas, WebGL, UA, Timezone, dll) |
 |  Proxy Management | Per-akun, smart GeoIP selection, kill-switch otomatis |
-|  Login Otomatis | Username, password, 2FA (TOTP/email) |
-| CAPTCHA Handler | AI solver otomatis → fallback manual jika gagal |
+|  Login Otomatis | Username, password, 2FA (TOTP/email) | 
+| CAPTCHA Handler | AI solver otomatis → fallback manual jika gagal (manusia akan menyelesaikannya manual) kemungkinan mencapai tahap manual sekitar 30%|
 |  Publishing Engine | Input link video / upload file → preview → posting otomatis |
 |  Multi-AI Support | Gemini, OpenAI, Grok, Claude, Custom self-hosted (switchable) |
 |  Multi-Akun | Jalankan banyak akun paralel dengan proxy berbeda |
@@ -39,20 +39,29 @@ Tiap akun mendapat **identitas browser unik**, **proxy sendiri**, dan berperilak
 ```
 SETUP (1x)
 ─────────────────────────────────
-1. Input License Key → validasi ke server
-2. Input akun: username + password + 2FA
-3. Assign proxy ke akun
-4. App login otomatis ke Facebook
-5. CAPTCHA? → AI solve dulu → gagal? → user solve manual
+1. Input License Key → validasi ke server (khusus app yg dijual)
+2. Input akun: username + password + 2FA + email yg terdaftar dan link untuk mengambil email temporary
+3. input informasi: Id admin (akan ditriger ketika view tercapai), link komentar wajib dengan spin syntax random
+3. Assign wilayah proxy ke akun (ini dipilih otomatis oleh bot, meskipun berganti-ganti IP tidak akan terdeteksi karena perpindahan wilayah hanya kecil dan ini diatur dan dipilih otomatis oleh bot) untuk 1 wilayah hanya boleh ada 3/5 bot tentunya dengan IP berbeda meskipun memilih wilayah yang sama namun tidak memiliki ip yang sama) (ini akan di atasi oleh webserver berfungsi untuk menghindari Ip sama di komputer berbeda)
+4. App login otomatis ke Facebook = CAPTCHA? → AI solve dulu → gagal? → user solve manual
+
 
 POSTING (tiap sesi)
 ─────────────────────────────────
-1. Pilih akun yang akan posting
-2. Input konten:
-   • Link video → app download + preview konfirmasi
-   • Upload file video langsung
-3. Tambah caption (manual / generate via AI)
-4. Set jadwal atau posting langsung
+1. bot akan memilih akun yang akan posting, bisa diatur manual juga namun rekomendasi tetap akan diberikan oleh bot (bisa diatur berjadwal sesuai pilihan bot yg terorganisir berdasarkan webserver agar tidak ada sesi yg menumpuk)
+2. bot masih akan mondar mandir : (sesi ini diatur dari 3-5 menit, dan bisa diatur lagi waktunya)(bot tidak akan pakai jumper link agar menghindari deteksi)
+      1.  melihat reels atau postingan publik & like (tidak semua akan di like dan cara like ada beberapa cara seperti ketuk layar 2x atau pilih emot, add 1-5 teman(kadang tidak)),
+      2. membalas 1-5 chat (dengan chat aman dan universal tapi masih dengan topik yg sama),
+      3. melihat pengaturan facebook dan mengaturnya sesuai dengan perintah user(hanya 1x atau setiap ada perubahan/dijadwalkan termasuk add admin jika diperlukan)
+      4. melihat profile publik (melihat daftar teman, foto, dan informasi lainnya).
+      5. bergabung di grub random.
+      6. scrol-scrol beranda.
+
+3. upload video reels (manual / generate via AI/ tidak pakai capt)
+4. setelah upload bot masih akan mondar mandir lagi (pola mondar mandir akan diacak sesuai dengan waktu yang ditentukan dan akan menutup sesi untuk sementara)
+5. 5-30 menit kemudian broser akan terbuka lagi dan bot akan mengomentari positngan terahir dengan komentar aman + link wajib
+3. Tambah caption 
+5. 
 5. App jalankan di background ✅
 ```
 
@@ -130,7 +139,7 @@ FASE 7  ── Web Dashboard (Opsional)
 ##  Sistem Lisensi
 
 Aplikasi ini menggunakan **sistem lisensi online wajib**:
-- Setiap user mendapat **License Key** unik (format: `HRXX-XXXX-XXXX-XXXX`)
+- Setiap user mendapat **License Key** unik (format: `HKXX-XXXX-XXXX-XXXX`)
 - Key terikat ke **Hardware ID** komputer user (1 key = 1 device)
 - App melakukan **validasi ke server master** saat startup & setiap 30 menit
 - Jika server tidak bisa dihubungi → **app tidak bisa dijalankan**
