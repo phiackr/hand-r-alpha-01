@@ -83,7 +83,7 @@ App baca layar & hardware → hitung slot optimal → atur giliran akun
 
 ---
 
-## 🧠 Arsitektur Eksekusi Bot (Tiered)
+##  Arsitektur Eksekusi Bot (Tiered)
 
 ```
 LEVEL 1 — Pure Script (0 token AI)
@@ -104,7 +104,7 @@ Estimasi: ~4.800 token/hari untuk 5 akun (~$0.0004 pakai Gemini Flash)
 
 ---
 
-## 🖥️ Browser: Headful (Tampil di Layar)
+##  Browser: Headful (Tampil di Layar)
 
 ```
 App baca resolusi layar → hitung berapa window muat
@@ -276,9 +276,6 @@ POSTING (tiap sesi)
 3. upload video reels (manual / generate via AI/ tidak pakai capt)
 4. setelah upload bot masih akan mondar mandir lagi (pola mondar mandir akan diacak sesuai dengan waktu yang ditentukan dan akan menutup sesi untuk sementara)
 5. 5-30 menit kemudian broser akan terbuka lagi dan bot akan mengomentari positngan terahir dengan komentar aman + link wajib
-3. Tambah caption 
-5. 
-5. App jalankan di background ✅
 ```
 
 ---
@@ -340,8 +337,8 @@ POSTING (tiap sesi)
 ## Fase Development
 
 ```
-FASE 1  ── Server Lisensi & Proteksi      
-FASE 2  ── Browser Engine Dasar         
+FASE 1  ── Webserver untuk Lisensi & Proteksi & integrasi (khusus backend, memori, dan pemanggilan bot)    
+FASE 2  ── Engine Dasar (browser sendiri dengan fingerprint dan kernel sesuai dengan chrome/ apps facebook android)       
 FASE 3  ── CAPTCHA & Human Behavior      
 FASE 4  ── Publishing Engine            
 FASE 5  ── AI Hub (Multi-provider)       
@@ -354,7 +351,7 @@ FASE 7  ── Web Dashboard (Opsional)
 
 ##  Sistem Lisensi
 
-Aplikasi ini menggunakan **sistem lisensi online wajib**:
+Aplikasi ini menggunakan **sistem lisensi online wajib**: 
 - Setiap user mendapat **License Key** unik (format: `HKXX-XXXX-XXXX-XXXX`)
 - Key terikat ke **Hardware ID** komputer user (1 key = 1 device)
 - App melakukan **validasi ke server master** saat startup & setiap 30 menit
@@ -370,5 +367,5 @@ Aplikasi ini menggunakan **sistem lisensi online wajib**:
 
 ---
 
-*Dibuat: 2026-11-15 | Status: Perencanaan*untuk fblanko
+*Dibuat: 2026-11-15 | Status: Perencanaan*untuk fblanko & iqbal
 *Direvisi: 2026-11-23 | Status: Perencanaan*untuk H.K
