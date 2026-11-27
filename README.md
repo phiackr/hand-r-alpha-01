@@ -47,7 +47,7 @@ SETUP (1x)
    + link email temporary + ID admin + link komentar wajib (spin syntax)
 3. Assign wilayah proxy ke akun (dipilih otomatis oleh bot)
    • 1 wilayah max 3–5 bot dengan IP berbeda
-   • Web server koordinasi cegah IP duplikat lintas komputer
+   • Web server koordinasi cegah IP duplikat lintas komputer (1 bot tidak akan pernah mengganti atau menghapus wilayahnya sampai akun mati/ chekpoint dan akan digantikan dengan bot lain)
 4. App login otomatis → CAPTCHA? → AI solve → gagal? → manual
 
 
@@ -345,8 +345,6 @@ FASE 5  ── AI Hub (Multi-provider)
 FASE 6  ── Electron Packaging (EXE)      
 FASE 7  ── Web Dashboard (Opsional)      
 
-> Detail lengkap tiap fase ada di [`plan.md`](./plan.md)
-
 ---
 
 ##  Sistem Lisensi
@@ -357,6 +355,16 @@ Aplikasi ini menggunakan **sistem lisensi online wajib**:
 - App melakukan **validasi ke server master** saat startup & setiap 30 menit
 - Jika server tidak bisa dihubungi → **app tidak bisa dijalankan**
 - Model: **Langganan bulanan**
+
+---
+---
+
+##  fungsi utama webserver
+
+1. menjadi memori integrasi proxy
+2. penyimpanan task dan cornjob untuk setiap pemanggilan task bot
+3. menyimpan informasi profil browser
+4. menyimpan memori semua bot dan akan dipelajari olh bot lainnya (khusus bot yang ditandai agar bot akan belajar dari kesalahan atau hasil terbaik sehingga bot tidak akan melakukan kesalahan yang sama dan akan mengikuti pola, setingan, jam, dan pola-pola lainnya dari bot yang berhasil membawa video fyp) 
 
 ---
 
